@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /PBW2/
+    
+    # Prevent directory listing
+    Options -Indexes
+    
+    # Jika request ke file atau folder yang ada, izinkan
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-l
+    
+    # Redirect semua request ke index.php dengan preserve query string
+    RewriteRule ^(.*)$ index.php?requested=$1 [QSA,L]
+</IfModule>
